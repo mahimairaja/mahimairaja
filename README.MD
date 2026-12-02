@@ -28,6 +28,8 @@ AI on the open stack: LiveKit and Pipecat.
 
 #### Writing
 <!-- writing starts -->
+[Beyond MOS: Measuring TTS Quality Objectively](https://mahimai.ca/blog/beyond-mos-objective-tts-metrics)<br><sub>Nov 2026</sub>
+
 [What is SIPREC? How to get live call audio into an AI agent](https://mahimai.ca/blog/siprec-explained)<br><sub>Nov 2026</sub>
 <!-- writing ends -->
 
