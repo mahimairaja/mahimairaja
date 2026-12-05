@@ -2,15 +2,15 @@
 
 Pull requests I wrote that were merged into other people's projects with at least 100 stars: **9** across **8** projects, newest first within each. Rebuilt by [build_readme.py](build_readme.py).
 
-### [fastapi/typer](https://github.com/fastapi/typer) · ★ 20,555
+### [fastapi/typer](https://github.com/fastapi/typer) · ★ 20,562
 
 - [#1356 🐛 Fix `--help` text alignment when using `typer.style()` in option descriptions](https://github.com/fastapi/typer/pull/1356) · Feb 2026
 
-### [livekit/agents](https://github.com/livekit/agents) · ★ 15,485
+### [livekit/agents](https://github.com/livekit/agents) · ★ 15,487
 
 - [#4910 feat: add livekit-plugins-sambanova with LLM support](https://github.com/livekit/agents/pull/4910) · Feb 2026
 
-### [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) · ★ 13,798
+### [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) · ★ 13,802
 
 - [#19958 Refactored with single dispatch generic function implementation](https://github.com/openvinotoolkit/openvino/pull/19958) · Sep 2023
 
@@ -31,7 +31,7 @@ Pull requests I wrote that were merged into other people's projects with at leas
 
 - [#18 Updated documentation links](https://github.com/triton-inference-server/pytriton/pull/18) · Jul 2023
 
-### [capjamesg/visionscript](https://github.com/capjamesg/visionscript) · ★ 344
+### [capjamesg/visionscript](https://github.com/capjamesg/visionscript) · ★ 345
 
 - [#2 \[error\] Typo in lang.py](https://github.com/capjamesg/visionscript/pull/2) · Jul 2023
 
