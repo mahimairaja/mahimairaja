@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" alt="Mahimai: build voice products that keep working. From prototype to production." width="100%">
+<img src="assets/banner.svg" alt="ShipVoice: run voice agents for every client. Self-hosted, your brand, your LiveKit." width="100%">
 
 I build [**ShipVoice**](https://shipvoice.dev), the self-hosted control plane
 for teams that run voice agents for their clients. Your brand, your LiveKit

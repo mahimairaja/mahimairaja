@@ -327,7 +327,7 @@ BRAND = ASSETS / 'brand'
 
 
 def banner_svg() -> str:
-    """The brand header, after the Mahimai banner: the claw M, the line, and a signal that runs
+    """The ShipVoice header, after the Mahimai banner: the claw M, the line, and a signal that runs
     CAPTURE, UNDERSTAND, RESPOND, DELIVER into the panther. One dark card in both themes."""
     t = THEMES['dark']
     panther = base64.b64encode((BRAND / 'panther.jpg').read_bytes()).decode()
@@ -351,7 +351,7 @@ def banner_svg() -> str:
     # A short burst of speech before CAPTURE: a sine under a bell-shaped envelope.
     pts = ' '.join(f'{70 + i * 1.8:.1f},{y - 24 * math.sin(i * 0.9) * math.exp(-((i - 30) / 16) ** 2):.1f}'
                    for i in range(66))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Mahimai: build voice products that keep working. From prototype to production.">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="ShipVoice: run voice agents for every client. Self-hosted, your brand, your LiveKit.">
 <defs>
   <clipPath id="card"><rect width="1200" height="400" rx="20"/></clipPath>
   <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.28" stop-color="#fff"/></linearGradient>
@@ -379,10 +379,10 @@ def banner_svg() -> str:
   <line class="grid" x1="0" x2="1200" y1="{y + 70}" y2="{y + 70}"/><line class="grid" x1="960" x2="960" y1="0" y2="400"/>
   <image x="784" y="68" width="416" height="400" href="data:image/jpeg;base64,{panther}" xlink:href="data:image/jpeg;base64,{panther}" mask="url(#soft)"/>
   <g transform="translate(64 55) scale(0.078)" fill="{t['ink']}">{CLAW_M}</g>
-  <text class="eyebrow" x="100" y="71">MAHIMAI · VOICE AI PRODUCT ENGINEERING</text>
-  <text class="h1" x="64" y="140">Build voice products</text>
-  <text class="h1" x="64" y="196">that keep working.</text>
-  <text class="sub" x="64" y="236">From prototype to production.</text>
+  <text class="eyebrow" x="100" y="71">SHIPVOICE · BY MAHIMAI RAJA</text>
+  <text class="h1" x="64" y="140">Run voice agents for</text>
+  <text class="h1" x="64" y="196">every client.</text>
+  <text class="sub" x="64" y="236">Self-hosted. Your brand, your LiveKit.</text>
   <path class="wire" d="M {x0} {y} H {x1} C {x1 + 10} {y} {x1 + 14} {y - 4} {x1 + 22} {y - 6}"/>
   <polyline class="speech" points="{pts}"/>
   {nodes}
