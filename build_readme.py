@@ -322,17 +322,18 @@ def contributions_page(prs):
 BRAND = ASSETS / 'brand'
 
 
-def boat_logo(x: float, y: float, height: float) -> str:
-    """The ShipVoice boat (assets/brand/shipvoice-boat.svg, from shipvoice.dev) placed at x, y."""
-    inner = re.search(r'<svg[^>]*>(.*)</svg>', (BRAND / 'shipvoice-boat.svg').read_text(), re.S).group(1)
+def boat_logo(x: float, y: float, height: float, theme: str) -> str:
+    """The ShipVoice boat from shipvoice.dev placed at x, y: ink hull on light, pale hull on dark."""
+    name = 'shipvoice-boat-dark.svg' if theme == 'dark' else 'shipvoice-boat.svg'
+    inner = re.search(r'<svg[^>]*>(.*)</svg>', (BRAND / name).read_text(), re.S).group(1)
     return (f'<svg x="{x}" y="{y}" width="{height * 1210 / 1550:.1f}" height="{height}" '
             f'viewBox="0 0 1210 1550">{inner}</svg>')
 
 
-def banner_svg() -> str:
+def banner_svg(theme: str) -> str:
     """The ShipVoice header in the shipvoice.dev look: the boat and wordmark, the line, and a signal
-    that runs CAPTURE, UNDERSTAND, RESPOND, DELIVER into the boat. One light card in both themes."""
-    t = THEMES['light']
+    that runs CAPTURE, UNDERSTAND, RESPOND, DELIVER into the boat. One card per theme; the README picks the one that matches the viewer."""
+    t = THEMES[theme]
     y, x0, x1, cycle = 300, 40, 822, 6.0
     stages = [('CAPTURE', 196, 'circle'), ('UNDERSTAND', 384, 'square'), ('RESPOND', 572, 'triangle'), ('DELIVER', 744, 'dot')]
 
@@ -376,7 +377,7 @@ def banner_svg() -> str:
   <rect width="1200" height="400" fill="{t['bg']}"/>
   <rect x="900" width="300" height="400" fill="{t['surface']}"/>
   <line x1="900" x2="900" y1="0" y2="400" stroke="{t['line']}"/>
-  {boat_logo(64, 46, 34)}
+  {boat_logo(64, 46, 34, theme)}
   <text class="word" x="98" y="73">ShipVoice</text>
   <text class="h1" x="64" y="146">Run voice agents for</text>
   <text class="h1" x="64" y="202">every client.</text>
@@ -385,7 +386,7 @@ def banner_svg() -> str:
   <polyline class="speech" points="{pts}"/>
   {nodes}
   <g class="pulse"><circle cx="{x0}" cy="{y}" r="16" fill="url(#glow)"/><circle cx="{x0}" cy="{y}" r="3.5" fill="{t['accent']}"/></g>
-  {boat_logo(944, 70, 270)}
+  {boat_logo(944, 70, 270, theme)}
 </g>
 <rect x="0.5" y="0.5" width="1199" height="399" rx="20" fill="none" stroke="{t['line']}"/>
 </svg>
@@ -450,7 +451,8 @@ def section(name: str, build):
 def main() -> None:
     readme = README.read_text()
     ASSETS.mkdir(exist_ok=True)
-    (ASSETS / 'banner.svg').write_text(banner_svg())
+    for theme in THEMES:
+        (ASSETS / f'banner-{theme}.svg').write_text(banner_svg(theme))
 
     posts = section('writing', blog_posts)
     prs = section('upstream', merged_upstream_prs)

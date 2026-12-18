@@ -1,4 +1,7 @@
-<img src="assets/banner.svg" alt="ShipVoice: run voice agents for every client. Self-hosted, your brand, your LiveKit." width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" alt="ShipVoice: run voice agents for every client. Self-hosted, your brand, your LiveKit." width="100%">
+</picture>
 
 I build [**ShipVoice**](https://shipvoice.dev), the self-hosted control plane
 for teams that run voice agents for their clients. Your brand, your LiveKit
