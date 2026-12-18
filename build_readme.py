@@ -24,7 +24,6 @@ To test without the network, point README_FIXTURES at a directory of saved respo
 
 from __future__ import annotations
 
-import base64
 import html
 import json
 import math
@@ -72,14 +71,15 @@ REFERENCES = [
     ('mahimailabs/voice-ai-skills', 'Voice AI Skills', 'https://skills.mahimai.ca'),
 ]
 
-# The palette of mahimai.ca and the reference sites: lavender on near-black, deepened for light.
+# The ShipVoice palette (shipvoice.dev): Apple-style ink and greys, the boat logo's red as the one
+# accent. Light follows the site; dark follows the docs (near-black, a brighter red so it reads).
 THEMES = {
-    'dark': {'bg': '#0a0a0a', 'surface': '#141414', 'line': '#262626', 'ink': '#fafafa', 'muted': '#a3a3a3',
-             'accent': '#cba6f7', 'accent2': '#86efac', 'blue': '#89b4fa'},
-    'light': {'bg': '#fcfcfc', 'surface': '#f3f3f4', 'line': '#e3e3e6', 'ink': '#0a0a0a', 'muted': '#55555c',
-              'accent': '#6f3fb0', 'accent2': '#15803d', 'blue': '#1e66f5'},
+    'dark': {'bg': '#050505', 'surface': '#111113', 'line': '#262628', 'ink': '#f5f5f7', 'muted': '#a1a1a6',
+             'accent': '#ff4d5a', 'deep': '#cc0516'},
+    'light': {'bg': '#ffffff', 'surface': '#f5f5f7', 'line': '#d2d2d7', 'ink': '#1d1d1f', 'muted': '#6e6e73',
+              'accent': '#cc0516', 'deep': '#a8000f'},
 }
-SANS = "ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+SANS = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif"
 MONO = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
 
 FIXTURES = os.environ.get('README_FIXTURES')
@@ -319,18 +319,21 @@ def contributions_page(prs):
 
 # --- Rendering: SVG --------------------------------------------------------------------------
 
-# The claw M from the Mahimai logo: three shapes in a 306 x 258 box.
-CLAW_M = ('<path d="M 0 1 L 153 113 L 306 0 L 306 33 L 174 133 L 227 106 L 306 53 L 306 78 L 254 117 L 250 106 '
-          'L 153 180 L 55 104 L 54 215 L 0 257 Z"/><path d="M 252 174 L 306 141 L 306 227 L 253 258 Z"/>'
-          '<path d="M 208 170 L 306 97 L 306 121 Z"/>')
 BRAND = ASSETS / 'brand'
 
 
-def banner_svg() -> str:
-    """The brand header, after the Mahimai banner: the claw M, the line, and a signal that runs
-    CAPTURE, UNDERSTAND, RESPOND, DELIVER into the panther. One dark card in both themes."""
-    t = THEMES['dark']
-    panther = base64.b64encode((BRAND / 'panther.jpg').read_bytes()).decode()
+def boat_logo(x: float, y: float, height: float, theme: str) -> str:
+    """The ShipVoice boat from shipvoice.dev placed at x, y: ink hull on light, pale hull on dark."""
+    name = 'shipvoice-boat-dark.svg' if theme == 'dark' else 'shipvoice-boat.svg'
+    inner = re.search(r'<svg[^>]*>(.*)</svg>', (BRAND / name).read_text(), re.S).group(1)
+    return (f'<svg x="{x}" y="{y}" width="{height * 1210 / 1550:.1f}" height="{height}" '
+            f'viewBox="0 0 1210 1550">{inner}</svg>')
+
+
+def banner_svg(theme: str) -> str:
+    """The ShipVoice header in the shipvoice.dev look: the boat and wordmark, the line, and a signal
+    that runs CAPTURE, UNDERSTAND, RESPOND, DELIVER into the boat. One card per theme; the README picks the one that matches the viewer."""
+    t = THEMES[theme]
     y, x0, x1, cycle = 300, 40, 822, 6.0
     stages = [('CAPTURE', 196, 'circle'), ('UNDERSTAND', 384, 'square'), ('RESPOND', 572, 'triangle'), ('DELIVER', 744, 'dot')]
 
@@ -338,7 +341,7 @@ def banner_svg() -> str:
         if kind == 'circle':
             return f'<circle cx="{x}" cy="{y}" r="8"/>'
         if kind == 'square':
-            return f'<rect x="{x - 8}" y="{y - 8}" width="16" height="16"/>'
+            return f'<rect x="{x - 8}" y="{y - 8}" width="16" height="16" rx="2"/>'
         if kind == 'triangle':
             return f'<path d="M {x} {y - 9} L {x + 9} {y + 7} L {x - 9} {y + 7} Z"/>'
         return f'<circle class="solid" cx="{x}" cy="{y}" r="5"/>'
@@ -351,42 +354,39 @@ def banner_svg() -> str:
     # A short burst of speech before CAPTURE: a sine under a bell-shaped envelope.
     pts = ' '.join(f'{70 + i * 1.8:.1f},{y - 24 * math.sin(i * 0.9) * math.exp(-((i - 30) / 16) ** 2):.1f}'
                    for i in range(66))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Mahimai: build voice products that keep working. From prototype to production.">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="ShipVoice: run voice agents for every client. Self-hosted, your brand, your LiveKit.">
 <defs>
   <clipPath id="card"><rect width="1200" height="400" rx="20"/></clipPath>
-  <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.28" stop-color="#fff"/></linearGradient>
-  <mask id="soft"><rect x="780" y="0" width="420" height="400" fill="url(#fade)"/></mask>
-  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{t['accent']}" stop-opacity="0.9"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{t['accent']}" stop-opacity="0.55"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></radialGradient>
 </defs>
 <style>
-  .eyebrow {{ font: 500 15px {MONO}; fill: {t['muted']}; letter-spacing: 1.5px; }}
-  .h1 {{ font: 700 50px {SANS}; fill: {t['ink']}; letter-spacing: -1px; }}
-  .sub {{ font: 400 24px {SANS}; fill: #8a8a8a; }}
+  .word {{ font: 600 26px {SANS}; fill: {t['ink']}; letter-spacing: -0.5px; }}
+  .h1 {{ font: 700 50px {SANS}; fill: {t['ink']}; letter-spacing: -1.2px; }}
+  .sub {{ font: 400 24px {SANS}; fill: {t['muted']}; letter-spacing: -0.2px; }}
   .stage {{ font: 500 13px {MONO}; fill: {t['muted']}; letter-spacing: 1px; }}
-  .grid {{ stroke: #1c1c1c; fill: none; }}
-  .wire {{ stroke: {t['accent']}; stroke-width: 1.6; fill: none; opacity: 0.8; }}
+  .wire {{ stroke: {t['accent']}; stroke-width: 1.6; fill: none; opacity: 0.85; }}
   .speech {{ stroke: {t['accent']}; stroke-width: 1.8; fill: none; }}
-  .node {{ fill: {t['bg']}; stroke: #d4d4d4; stroke-width: 1.6; animation: hit {cycle}s linear infinite; }}
+  .node {{ fill: {t['bg']}; stroke: #a1a1a6; stroke-width: 1.6; animation: hit {cycle}s linear infinite; }}
   .node .solid {{ fill: {t['accent']}; stroke: none; }}
   .pulse {{ animation: run {cycle}s linear infinite; }}
   @keyframes run {{ from {{ transform: translateX(0); }} to {{ transform: translateX({x1 - x0}px); }} }}
-  @keyframes hit {{ 0% {{ stroke: {t['accent']}; }} 10% {{ stroke: #d4d4d4; }} 100% {{ stroke: #d4d4d4; }} }}
+  @keyframes hit {{ 0% {{ stroke: {t['accent']}; }} 10% {{ stroke: #a1a1a6; }} 100% {{ stroke: #a1a1a6; }} }}
   @media (prefers-reduced-motion: reduce) {{ .pulse {{ display: none; }} .node {{ animation: none; }} }}
 </style>
 <g clip-path="url(#card)">
   <rect width="1200" height="400" fill="{t['bg']}"/>
-  <circle class="grid" cx="20" cy="330" r="120"/><circle class="grid" cx="1080" cy="150" r="110"/>
-  <line class="grid" x1="0" x2="1200" y1="{y + 70}" y2="{y + 70}"/><line class="grid" x1="960" x2="960" y1="0" y2="400"/>
-  <image x="784" y="68" width="416" height="400" href="data:image/jpeg;base64,{panther}" xlink:href="data:image/jpeg;base64,{panther}" mask="url(#soft)"/>
-  <g transform="translate(64 55) scale(0.078)" fill="{t['ink']}">{CLAW_M}</g>
-  <text class="eyebrow" x="100" y="71">MAHIMAI · VOICE AI PRODUCT ENGINEERING</text>
-  <text class="h1" x="64" y="140">Build voice products</text>
-  <text class="h1" x="64" y="196">that keep working.</text>
-  <text class="sub" x="64" y="236">From prototype to production.</text>
-  <path class="wire" d="M {x0} {y} H {x1} C {x1 + 10} {y} {x1 + 14} {y - 4} {x1 + 22} {y - 6}"/>
+  <rect x="900" width="300" height="400" fill="{t['surface']}"/>
+  <line x1="900" x2="900" y1="0" y2="400" stroke="{t['line']}"/>
+  {boat_logo(64, 46, 34, theme)}
+  <text class="word" x="98" y="73">ShipVoice</text>
+  <text class="h1" x="64" y="146">Run voice agents for</text>
+  <text class="h1" x="64" y="202">every client.</text>
+  <text class="sub" x="64" y="242">Self-hosted. Your brand, your LiveKit.</text>
+  <path class="wire" d="M {x0} {y} H {x1} C {x1 + 30} {y} {x1 + 50} {y - 10} {x1 + 78} {y - 30}"/>
   <polyline class="speech" points="{pts}"/>
   {nodes}
-  <g class="pulse"><circle cx="{x0}" cy="{y}" r="16" fill="url(#glow)" opacity="0.6"/><circle cx="{x0}" cy="{y}" r="3.5" fill="#fafafa"/></g>
+  <g class="pulse"><circle cx="{x0}" cy="{y}" r="16" fill="url(#glow)"/><circle cx="{x0}" cy="{y}" r="3.5" fill="{t['accent']}"/></g>
+  {boat_logo(944, 70, 270, theme)}
 </g>
 <rect x="0.5" y="0.5" width="1199" height="399" rx="20" fill="none" stroke="{t['line']}"/>
 </svg>
@@ -426,7 +426,7 @@ def waveform_svg(t: dict, days: list[tuple[date, int]], summary: str) -> str:
   .title {{ font: 600 21px {SANS}; fill: {t['ink']}; }}
   .sub {{ font: 500 17px {MONO}; fill: {t['muted']}; }}
 </style>
-<defs><linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="{left}" x2="{right}" y1="0" y2="0"><stop offset="0" stop-color="{t['accent']}"/><stop offset="1" stop-color="{t['blue']}"/></linearGradient></defs>
+<defs><linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="{left}" x2="{right}" y1="0" y2="0"><stop offset="0" stop-color="{t['accent']}"/><stop offset="1" stop-color="{t['deep']}"/></linearGradient></defs>
 <rect width="{width}" height="{height}" rx="20" fill="{t['surface']}" stroke="{t['line']}"/>
 <text class="title" x="{left}" y="40">The last year, drawn as a waveform</text>
 <text class="sub" x="{right}" y="40" text-anchor="end">{html.escape(summary)}</text>
@@ -451,7 +451,8 @@ def section(name: str, build):
 def main() -> None:
     readme = README.read_text()
     ASSETS.mkdir(exist_ok=True)
-    (ASSETS / 'banner.svg').write_text(banner_svg())
+    for theme in THEMES:
+        (ASSETS / f'banner-{theme}.svg').write_text(banner_svg(theme))
 
     posts = section('writing', blog_posts)
     prs = section('upstream', merged_upstream_prs)

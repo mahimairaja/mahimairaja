@@ -1,16 +1,25 @@
-<img src="assets/banner.svg" alt="Mahimai: build voice products that keep working. From prototype to production." width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" alt="ShipVoice: run voice agents for every client. Self-hosted, your brand, your LiveKit." width="100%">
+</picture>
 
-I build voice AI systems that hold up in production. Speech models,
+I build [**ShipVoice**](https://shipvoice.dev), the self-hosted control plane
+for teams that run voice agents for their clients. Your brand, your LiveKit
+(Cloud or self-hosted), your own models. Buy it once and host it yourself.
+
+> **ShipVoice Pro** is for agencies and call operators: build, test and run
+> voice agents for every client from one console, with an AI helper from
+> setup to daily work. $899 <sub>(pre-launch discount on now)</sub>
+> · [shipvoice.dev](https://shipvoice.dev) · [Docs](https://docs.shipvoice.dev)
+
+Underneath it is the work I know best: speech models,
 real-time infrastructure, and the orchestration layer in between.
 
-Founder of [Mahimai AI Solutions](https://mahimai.ca) — production voice
-AI on the open stack: LiveKit and Pipecat.
-
 **What I work on**
+- ShipVoice: the console, control plane and voice worker
+- Real-time voice infrastructure: LiveKit, WebRTC, SIP
+- Turn-taking, interruption handling, latency and cost at scale
 - Fine tuning and evaluating TTS and STT models
-- Real-time voice infrastructure: LiveKit, Pipecat, WebRTC, SIP
-- Linguistic frontend, turn-taking, and interruption handling
-- Concurrency, latency, and cost at production scale
 
 **Contributor to** [livekit-agents](https://github.com/livekit/agents) ·
 [FastRTC](https://github.com/gradio-app/fastrtc)
@@ -103,7 +112,8 @@ More on [mahimai.ca/blog](https://mahimai.ca/blog)
 
 Python, with Go where it matters.
 
-Available for voice AI consulting.
-[Book a call](https://cal.com/mahimairaja/consulting)
+**Running voice agents for clients?** Start with
+[ShipVoice Pro](https://shipvoice.dev). Have your first agent running in a
+few minutes.
 
 <p align="center"><sub>The lists above rebuild themselves every six hours. <a href="build_readme.py">How this works</a></sub></p>
