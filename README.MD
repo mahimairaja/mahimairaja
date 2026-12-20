@@ -14,7 +14,7 @@ I build [**ShipVoice**](https://shipvoice.dev), the Harness you ever needed to b
 [What is SIPREC? How to get live call audio into an AI agent](https://mahimai.ca/blog/siprec-explained)<br><sub>Nov 2026</sub>
 <!-- writing ends -->
 
-More on [mahimai.ca/blog](https://mahimai.ca/blog)
+More on [Twitter](https://x.com/mahimaica)
 </td>
 <td valign="top" width="50%">
 
