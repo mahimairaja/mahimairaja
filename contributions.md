@@ -1,12 +1,12 @@
 # Open-source contributions
 
-Pull requests I wrote that were merged into other people's projects with at least 100 stars: **9** across **8** projects, newest first within each. Rebuilt by [build_readme.py](build_readme.py).
+Pull requests I wrote that were merged into other people's projects with at least 100 stars: **10** across **9** projects, newest first within each. Rebuilt by [build_readme.py](build_readme.py).
 
-### [fastapi/typer](https://github.com/fastapi/typer) · ★ 20,619
+### [fastapi/typer](https://github.com/fastapi/typer) · ★ 20,620
 
 - [#1356 🐛 Fix `--help` text alignment when using `typer.style()` in option descriptions](https://github.com/fastapi/typer/pull/1356) · Feb 2026
 
-### [livekit/agents](https://github.com/livekit/agents) · ★ 16,010
+### [livekit/agents](https://github.com/livekit/agents) · ★ 16,014
 
 - [#4910 feat: add livekit-plugins-sambanova with LLM support](https://github.com/livekit/agents/pull/4910) · Feb 2026
 
@@ -19,7 +19,7 @@ Pull requests I wrote that were merged into other people's projects with at leas
 - [#324 Feat: FastRTC version of Whisper CPP speech to text to Docs](https://github.com/gradio-app/fastrtc/pull/324) · May 2025
 - [#125 feat: Added documentation for twilio integration](https://github.com/gradio-app/fastrtc/pull/125) · Mar 2025
 
-### [jupyter-naas/awesome-notebooks](https://github.com/jupyter-naas/awesome-notebooks) · ★ 3,023
+### [jupyter-naas/awesome-notebooks](https://github.com/jupyter-naas/awesome-notebooks) · ★ 3,024
 
 - [#2325 feat: Added LlamaIndex integration with Neo4j](https://github.com/jupyter-naas/awesome-notebooks/pull/2325) · Oct 2023
 
@@ -34,4 +34,8 @@ Pull requests I wrote that were merged into other people's projects with at leas
 ### [capjamesg/visionscript](https://github.com/capjamesg/visionscript) · ★ 345
 
 - [#2 \[error\] Typo in lang.py](https://github.com/capjamesg/visionscript/pull/2) · Jul 2023
+
+### [nowork-studio/awesome-ai-startups](https://github.com/nowork-studio/awesome-ai-startups) · ★ 258
+
+- [#270 Add ShipVoice Pro](https://github.com/nowork-studio/awesome-ai-startups/pull/270) · Dec 2026
 

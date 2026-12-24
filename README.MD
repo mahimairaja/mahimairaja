@@ -20,6 +20,8 @@ More on [Twitter](https://x.com/mahimaica)
 
 #### Upstream
 <!-- upstream starts -->
+[Add ShipVoice Pro](https://github.com/nowork-studio/awesome-ai-startups/pull/270)<br><sub>nowork-studio/awesome-ai-startups · Dec 2026</sub>
+
 [Add to onboarding reproduction logs](https://github.com/castorini/anserini/pull/3364)<br><sub>castorini/anserini · Aug 2026</sub>
 
 [feat: add livekit-plugins-sambanova with LLM support](https://github.com/livekit/agents/pull/4910)<br><sub>livekit/agents · Feb 2026</sub>
@@ -27,11 +29,9 @@ More on [Twitter](https://x.com/mahimaica)
 [🐛 Fix `--help` text alignment when using `typer.style()` in option descriptions](https://github.com/fastapi/typer/pull/1356)<br><sub>fastapi/typer · Feb 2026</sub>
 
 [Feat: FastRTC version of Whisper CPP speech to text to Docs](https://github.com/gradio-app/fastrtc/pull/324)<br><sub>gradio-app/fastrtc · May 2025</sub>
-
-[feat: Added documentation for twilio integration](https://github.com/gradio-app/fastrtc/pull/125)<br><sub>gradio-app/fastrtc · Mar 2025</sub>
 <!-- upstream ends -->
 
-[All <!-- upstream_count starts -->9<!-- upstream_count ends --> merged PRs across <!-- upstream_projects starts -->8<!-- upstream_projects ends --> projects →](contributions.md)
+[All <!-- upstream_count starts -->10<!-- upstream_count ends --> merged PRs across <!-- upstream_projects starts -->9<!-- upstream_projects ends --> projects →](contributions.md)
 </td>
 </tr>
 <tr>
