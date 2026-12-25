@@ -6,15 +6,15 @@ Pull requests I wrote that were merged into other people's projects with at leas
 
 - [#1356 🐛 Fix `--help` text alignment when using `typer.style()` in option descriptions](https://github.com/fastapi/typer/pull/1356) · Feb 2026
 
-### [livekit/agents](https://github.com/livekit/agents) · ★ 16,030
+### [livekit/agents](https://github.com/livekit/agents) · ★ 16,038
 
 - [#4910 feat: add livekit-plugins-sambanova with LLM support](https://github.com/livekit/agents/pull/4910) · Feb 2026
 
-### [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) · ★ 13,928
+### [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) · ★ 13,934
 
 - [#19958 Refactored with single dispatch generic function implementation](https://github.com/openvinotoolkit/openvino/pull/19958) · Sep 2023
 
-### [gradio-app/fastrtc](https://github.com/gradio-app/fastrtc) · ★ 4,647
+### [gradio-app/fastrtc](https://github.com/gradio-app/fastrtc) · ★ 4,648
 
 - [#324 Feat: FastRTC version of Whisper CPP speech to text to Docs](https://github.com/gradio-app/fastrtc/pull/324) · May 2025
 - [#125 feat: Added documentation for twilio integration](https://github.com/gradio-app/fastrtc/pull/125) · Mar 2025
@@ -35,7 +35,7 @@ Pull requests I wrote that were merged into other people's projects with at leas
 
 - [#2 \[error\] Typo in lang.py](https://github.com/capjamesg/visionscript/pull/2) · Jul 2023
 
-### [nowork-studio/awesome-ai-startups](https://github.com/nowork-studio/awesome-ai-startups) · ★ 261
+### [nowork-studio/awesome-ai-startups](https://github.com/nowork-studio/awesome-ai-startups) · ★ 263
 
 - [#270 Add ShipVoice Pro](https://github.com/nowork-studio/awesome-ai-startups/pull/270) · Dec 2026
 
