@@ -60,7 +60,7 @@ More on [Twitter](https://x.com/mahimaica)
 
 [Awesome TTS](https://tts.mahimai.ca) · [repo](https://github.com/mahimairaja/tts)<br><sub>★ 19 · updated Oct 2026</sub>
 
-[Voice Prices](https://prices.mahimai.ca) · [repo](https://github.com/mahimailabs/voice-prices)<br><sub>★ 8 · updated Sep 2026</sub>
+[Voice Prices](https://prices.mahimai.ca) · [repo](https://github.com/mahimailabs/voice-prices)<br><sub>★ 8 · updated Dec 2026</sub>
 
 [Voice AI Skills](https://skills.mahimai.ca) · [repo](https://github.com/mahimailabs/voice-ai-skills)<br><sub>★ 4 · updated Oct 2026</sub>
 <!-- references ends -->
