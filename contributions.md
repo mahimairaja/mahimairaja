@@ -6,15 +6,15 @@ Pull requests I wrote that were merged into other people's projects with at leas
 
 - [#1356 🐛 Fix `--help` text alignment when using `typer.style()` in option descriptions](https://github.com/fastapi/typer/pull/1356) · Feb 2026
 
-### [livekit/agents](https://github.com/livekit/agents) · ★ 16,050
+### [livekit/agents](https://github.com/livekit/agents) · ★ 16,055
 
 - [#4910 feat: add livekit-plugins-sambanova with LLM support](https://github.com/livekit/agents/pull/4910) · Feb 2026
 
-### [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) · ★ 13,941
+### [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) · ★ 13,943
 
 - [#19958 Refactored with single dispatch generic function implementation](https://github.com/openvinotoolkit/openvino/pull/19958) · Sep 2023
 
-### [gradio-app/fastrtc](https://github.com/gradio-app/fastrtc) · ★ 4,649
+### [gradio-app/fastrtc](https://github.com/gradio-app/fastrtc) · ★ 4,648
 
 - [#324 Feat: FastRTC version of Whisper CPP speech to text to Docs](https://github.com/gradio-app/fastrtc/pull/324) · May 2025
 - [#125 feat: Added documentation for twilio integration](https://github.com/gradio-app/fastrtc/pull/125) · Mar 2025
@@ -27,7 +27,7 @@ Pull requests I wrote that were merged into other people's projects with at leas
 
 - [#3364 Add to onboarding reproduction logs](https://github.com/castorini/anserini/pull/3364) · Aug 2026
 
-### [triton-inference-server/pytriton](https://github.com/triton-inference-server/pytriton) · ★ 848
+### [triton-inference-server/pytriton](https://github.com/triton-inference-server/pytriton) · ★ 847
 
 - [#18 Updated documentation links](https://github.com/triton-inference-server/pytriton/pull/18) · Jul 2023
 
