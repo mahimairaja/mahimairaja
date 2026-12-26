@@ -2,15 +2,15 @@
 
 Pull requests I wrote that were merged into other people's projects with at least 100 stars: **10** across **9** projects, newest first within each. Rebuilt by [build_readme.py](build_readme.py).
 
-### [fastapi/typer](https://github.com/fastapi/typer) · ★ 20,627
+### [fastapi/typer](https://github.com/fastapi/typer) · ★ 20,629
 
 - [#1356 🐛 Fix `--help` text alignment when using `typer.style()` in option descriptions](https://github.com/fastapi/typer/pull/1356) · Feb 2026
 
-### [livekit/agents](https://github.com/livekit/agents) · ★ 16,046
+### [livekit/agents](https://github.com/livekit/agents) · ★ 16,050
 
 - [#4910 feat: add livekit-plugins-sambanova with LLM support](https://github.com/livekit/agents/pull/4910) · Feb 2026
 
-### [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) · ★ 13,938
+### [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) · ★ 13,941
 
 - [#19958 Refactored with single dispatch generic function implementation](https://github.com/openvinotoolkit/openvino/pull/19958) · Sep 2023
 
@@ -35,7 +35,7 @@ Pull requests I wrote that were merged into other people's projects with at leas
 
 - [#2 \[error\] Typo in lang.py](https://github.com/capjamesg/visionscript/pull/2) · Jul 2023
 
-### [nowork-studio/awesome-ai-startups](https://github.com/nowork-studio/awesome-ai-startups) · ★ 266
+### [nowork-studio/awesome-ai-startups](https://github.com/nowork-studio/awesome-ai-startups) · ★ 267
 
 - [#270 Add ShipVoice Pro](https://github.com/nowork-studio/awesome-ai-startups/pull/270) · Dec 2026
 
