@@ -54,15 +54,15 @@ More on [Twitter](https://x.com/mahimaica)
 
 #### Reference lists I maintain
 <!-- references starts -->
-[Voice AI](https://voiceai.mahimai.ca) · [repo](https://github.com/mahimairaja/voiceai)<br><sub>★ 368 · updated Dec 2026</sub>
+[Voice AI](https://voiceai.mahimai.ca) · [repo](https://github.com/mahimairaja/voiceai)<br><sub>★ 369 · updated Dec 2026</sub>
 
-[Realtime Voice](https://realtime.mahimai.ca) · [repo](https://github.com/mahimairaja/realtime)<br><sub>★ 11 · updated Oct 2026</sub>
+[Realtime Voice](https://realtime.mahimai.ca) · [repo](https://github.com/mahimairaja/realtime)<br><sub>★ 12 · updated Oct 2026</sub>
 
 [Awesome TTS](https://tts.mahimai.ca) · [repo](https://github.com/mahimairaja/tts)<br><sub>★ 19 · updated Oct 2026</sub>
 
 [Voice Prices](https://prices.mahimai.ca) · [repo](https://github.com/mahimailabs/voice-prices)<br><sub>★ 8 · updated Dec 2026</sub>
 
-[Voice AI Skills](https://skills.mahimai.ca) · [repo](https://github.com/mahimailabs/voice-ai-skills)<br><sub>★ 4 · updated Oct 2026</sub>
+[Voice AI Skills](https://skills.mahimai.ca) · [repo](https://github.com/mahimailabs/voice-ai-skills)<br><sub>★ 5 · updated Oct 2026</sub>
 <!-- references ends -->
 </td>
 </tr>
